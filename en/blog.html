@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/tokens/colors.css">
+<link rel="stylesheet" href="/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/tokens/typography.css">
+<link rel="stylesheet" href="/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/tokens/spacing.css">
+<link rel="stylesheet" href="/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/tokens/effects.css">
+<link rel="stylesheet" href="/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/styles.css">
+<title>Blog | ORA</title>
+<meta name="description" content="Ideas, methodology and learnings on English training for technical teams. The ORA blog.">
+<meta name="content-language" content="en">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ora-learn.com/en/blog">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="/apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9FAEF">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ora-learn.com/en/blog">
+<meta property="og:title" content="Blog | ORA">
+<meta property="og:description" content="Ideas, methodology and learnings on English training for technical teams. The ORA blog.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ora-learn.com/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog | ORA">
+<meta name="twitter:description" content="Ideas, methodology and learnings on English training for technical teams. The ORA blog.">
+<meta name="twitter:image" content="https://ora-learn.com/og-image.png?v=2">
+<style>
+  body{margin:0;background:var(--ora-paper);overflow-x:hidden;display:flex;flex-direction:column;min-height:100vh}
+  a{color:var(--ora-deep-ocean);text-decoration:none}
+  a:hover{color:var(--ora-mint-green)}
+  main{flex:1}
+
+  .blog-index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media (max-width:900px){.blog-index-grid{grid-template-columns:1fr}}
+  .blog-card{display:flex;flex-direction:column;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px;overflow:hidden;transition:transform 220ms var(--ease-standard)}
+  .blog-card:hover{transform:translateY(-4px)}
+  .blog-thumb{width:100%;height:190px;display:block;object-fit:cover;object-position:center 30%;background:linear-gradient(135deg, rgba(52,147,117,0.35), rgba(226,255,213,0.55))}
+
+  /* ── NAVBAR (glass pill) ── */
+  .ora-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px 32px}
+  .ora-nav-pill{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:48px;width:100%;max-width:1160px;padding:14px 28px;background:rgba(255,255,255,0.18);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.2);border-radius:999px;box-shadow:inset 0 1px 1px rgba(255,255,255,0.6),inset 0 -1px 1px rgba(0,62,71,0.05),0 8px 20px rgba(0,62,71,0.1)}
+  .ora-nav-links,.ora-nav-actions{display:flex;align-items:center}
+  .ora-nav-links{gap:6px}
+  .ora-nav-actions{gap:12px;flex-shrink:0}
+  header .nav-link{font-family:var(--font-body);font-size:14.5px;color:var(--ora-deep-ocean);letter-spacing:0.01em;white-space:nowrap;padding:9px 16px;border-radius:999px;transition:background 180ms ease}
+  header .nav-link:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  header .nav-link[aria-current="page"]{background:rgba(52,147,117,0.14)}
+  header .nav-cta{position:relative;font-family:var(--font-body);font-size:14.5px;font-weight:600;padding:10px 22px;border:1px solid var(--ora-deep-ocean);border-radius:999px;color:var(--ora-deep-ocean);white-space:nowrap;transition:background 180ms ease,color 180ms ease,border-color 180ms ease}
+  header .nav-cta::before{content:'';position:absolute;inset:-14px;border-radius:999px;background:rgba(52,147,117,0.55);filter:blur(16px);opacity:0;z-index:-1;transition:opacity 220ms ease}
+  header .nav-cta:hover{background:var(--ora-mint-green);border-color:var(--ora-mint-green);color:var(--ora-paper)}
+  header .nav-cta:hover::before{opacity:1}
+
+  @media (max-width:768px){
+    .ora-nav{padding:14px 20px !important}
+    .ora-nav-pill{padding:10px 16px !important;gap:16px !important}
+    header .nav-link{display:none}
+    header .header-logo{width:64px !important;height:25px !important}
+    header .header-logo svg{width:100%;height:auto;display:block}
+    .blog-hero{padding:56px 24px 48px !important}
+    .blog-hero h1{font-size:34px !important}
+    .blog-articles-sec{padding:0 24px 64px !important}
+  }
+</style>
+<link rel="stylesheet" href="/nav-mobile.css">
+<script src="/nav-mobile.js" defer></script>
+<link rel="alternate" hreflang="es" href="https://ora-learn.com/blog">
+<link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog">
+<link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog">
+<link rel="stylesheet" href="/lang-switch.css">
+<script src="/lang-switch.js" defer></script>
+</head>
+<body>
+
+<header class="ora-nav">
+  <div class="ora-nav-pill">
+    <a href="/en/" aria-label="ORA | home" class="header-logo" style="display:block;width:84px;height:32px;color:var(--ora-deep-ocean);flex-shrink:0">
+      <svg viewBox="0 0 3081 1187" width="84" height="32" aria-hidden="true"><path d="M 1713.21 0 C 1713.485 0 1713.709 0.223 1713.709 0.495 C 1713.709 0.757 1713.928 0.972 1714.19 0.987 C 2152.968 26.228 2190.444 530.522 1902.259 704.197 C 1872.751 721.979 1861.536 761.925 1882.975 788.804 L 2021.425 962.377 C 2029.157 972.07 2044.401 970.496 2049.966 959.431 L 2486.86 90.743 C 2505.664 53.356 2559.328 53.356 2578.132 90.743 L 3075.547 1079.771 C 3092.51 1113.499 3067.842 1153.182 3029.911 1153.182 L 1207.57 1153.182 C 1179.391 1153.182 1156.546 1130.471 1156.546 1102.456 L 1156.546 894.53 C 1156.546 875.687 1126.072 869.272 1116.727 885.666 C 1014.18 1065.587 819.846 1187 596.982 1187 C 267.278 1187 0 921.281 0 593.5 C 0 265.719 267.278 0 596.982 0 C 819.845 0 1014.179 121.414 1116.727 301.334 C 1126.072 317.726 1156.545 311.312 1156.546 292.47 L 1156.546 50.726 C 1156.547 22.711 1179.391 0 1207.57 0 L 1713.21 0 Z" fill="currentColor" fill-rule="nonzero"></path></svg>
+    </a>
+    <nav aria-label="Main" class="ora-nav-links">
+      <a href="/en/#que-es-ora" class="nav-link">What is ORA</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-dd-menu">Industries<svg class="nav-dd-chev" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" id="nav-dd-menu">
+          <a href="/en/english-for-footballers">English for footballers</a>
+          <a href="/en/english-for-tech">English for tech</a>
+        </div>
+      </div>
+      <a href="/en/blog" class="nav-link" aria-current="page">Blog</a>
+      <a href="/en/about-us" class="nav-link">About us</a>
+    </nav>
+    <div class="ora-nav-actions">
+      <a href="https://app.ora-learn.com/login" class="nav-link">Log in</a>
+      <a href="/en/#contacto" class="nav-cta">Contact us</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="blog-hero" aria-label="Blog de ORA" style="position:relative;background:var(--ora-paper);padding:100px 48px 80px;display:flex;flex-direction:column;align-items:center">
+    <div style="width:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start">
+      <h1 style="margin:0 0 20px;font-family:var(--font-display);font-weight:600;font-size:52px;letter-spacing:-0.02em;color:var(--ora-deep-ocean);max-width:640px">Culture, Talent and Corporate English</h1>
+      <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:19px;line-height:1.5;color:var(--text-muted);max-width:560px">Ideas and resources on English for teams, AI and the future of work.</p>
+    </div>
+  </section>
+
+  <section class="blog-articles-sec" aria-label="Artículos" style="position:relative;background:var(--ora-paper);padding:0 48px 100px;display:flex;justify-content:center">
+    <div class="blog-index-grid" style="width:100%;max-width:1160px;margin:0 auto">
+      <!-- BLOG-LATEST:START -->
+      <a href="/en/blog/value-of-english-cultural-integration-footballers" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/valor-ingles-integracion-cultural-futbolista.webp" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">Football</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">The Value of English in Footballers’ Cultural Integration</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">More than 8,000 Argentine footballers play abroad. Why English is key to their cultural adaptation and how to avoid an early return.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">23 Nov 2026 · 3 min</span>
+        </div>
+      </a>
+
+      <a href="/en/blog/why-some-adults-learn-languages-faster" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/adultos-aprenden-idiomas-rapido.webp" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">Andragogy</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">Why Do Some People Learn Languages Faster Than Others?</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">Discover what neuroscience says about how adults learn languages. Key insights on declarative memory, procedural memory, and overcoming the fear of making mistakes.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">5 Nov 2026 · 5 min</span>
+        </div>
+      </a>
+
+      <a href="/en/blog/best-english-academy-for-companies-in-argentina" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/mejor-academia-ingles-empresas.webp" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">Hybrid Intelligence</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">What Is the Best English Academy for Companies in Argentina?</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">Discover the 10 best English academies for companies in 2026. We compare methods, technology, use cases and return on investment to help you choose the best corporate training for your team.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">19 Oct 2026 · 10 min</span>
+        </div>
+      </a>
+
+      <a href="/en/blog/ideal-english-level-for-professionals" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/nivel-ingles-ideal.jpg" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">About ORA</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">What Is the Ideal English Level for a Professional?</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">The market consensus is B2, but a certificate does not guarantee real fluency. How we translate the CEFR into three performance stages for business situations.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">21 Sep 2026 · 4 min</span>
+        </div>
+      </a>
+
+      <a href="/en/blog/interlanguage-audit" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/auditoria-interlengua.jpg" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">Interlanguage</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">Interlanguage Audit: A Scientific Perspective for Leaders Who Need to Speak English</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">Why measuring your team’s real interlanguage — rather than comparing it with a native speaker — changes the outcome of any corporate English training.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">12 Mar 2026 · 6 min</span>
+        </div>
+      </a>
+
+      <a href="/en/blog/andragogy-roi" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/andragogia-roi.jpg" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">Andragogy</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">Professional English: Andragogy as a Return-on-Investment Strategy</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">Training adults is not teaching grammar twice: andragogy designs professional English learning for the result that pays the bill.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">28 Feb 2026 · 5 min</span>
+        </div>
+      </a>
+
+      <a href="/en/blog/hybrid-intelligence-language-training" class="blog-card">
+        <img class="blog-thumb" src="/assets/blog/inteligencia-hibrida-idiomas.jpg" alt="" loading="lazy" decoding="async">
+        <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
+          <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">Hybrid Intelligence</span>
+          <h2 style="margin:0;font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-0.01em;color:var(--ora-deep-ocean)">How Are the Principles of Hybrid Intelligence Applied to Language Training?</h2>
+          <p style="margin:0;font-family:var(--font-body);font-weight:300;font-size:14.5px;line-height:1.5;color:var(--text-muted)">Neither all human nor all AI: how ORA divides the work between teachers and a personalisation engine to speed up English fluency in technical teams.</p>
+          <span style="font-family:var(--font-body);font-size:12.5px;color:var(--text-muted)">15 Feb 2026 · 7 min</span>
+        </div>
+      </a>
+      <!-- BLOG-LATEST:END -->
+    </div>
+  </section>
+</main>
+
+<footer style="background:var(--ora-deep-ocean);padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+  <a href="/en/" aria-label="ORA | back to home" style="width:64px;height:25px;color:var(--ora-lime-green);display:block">
+    <svg viewBox="0 0 3081 1187" width="64" height="25"><path d="M 1713.21 0 C 1713.485 0 1713.709 0.223 1713.709 0.495 C 1713.709 0.757 1713.928 0.972 1714.19 0.987 C 2152.968 26.228 2190.444 530.522 1902.259 704.197 C 1872.751 721.979 1861.536 761.925 1882.975 788.804 L 2021.425 962.377 C 2029.157 972.07 2044.401 970.496 2049.966 959.431 L 2486.86 90.743 C 2505.664 53.356 2559.328 53.356 2578.132 90.743 L 3075.547 1079.771 C 3092.51 1113.499 3067.842 1153.182 3029.911 1153.182 L 1207.57 1153.182 C 1179.391 1153.182 1156.546 1130.471 1156.546 1102.456 L 1156.546 894.53 C 1156.546 875.687 1126.072 869.272 1116.727 885.666 C 1014.18 1065.587 819.846 1187 596.982 1187 C 267.278 1187 0 921.281 0 593.5 C 0 265.719 267.278 0 596.982 0 C 819.845 0 1014.179 121.414 1116.727 301.334 C 1126.072 317.726 1156.545 311.312 1156.546 292.47 L 1156.546 50.726 C 1156.547 22.711 1179.391 0 1207.57 0 L 1713.21 0 Z" fill="currentColor" fill-rule="nonzero"></path></svg>
+  </a>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+    <a href="mailto:info@ora-learn.com" style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(226,255,213,0.75);text-decoration:none">info@ora-learn.com</a>
+    <span style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(226,255,213,0.55)">Córdoba, Argentina</span>
+    <a href="/en/privacy-policy" style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(226,255,213,0.75);text-decoration:none">Privacy policy</a>
+    <a href="https://www.linkedin.com/company/135297198" target="_blank" rel="noopener noreferrer" style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(226,255,213,0.75);text-decoration:none">LinkedIn</a>
+    <a href="https://www.instagram.com/ora.learn/" target="_blank" rel="noopener noreferrer" style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(226,255,213,0.75);text-decoration:none">Instagram</a>
+    <a href="https://medium.com/@info_32615" target="_blank" rel="noopener noreferrer" style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(226,255,213,0.75);text-decoration:none">Medium</a>
+  </div>
+  <span style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(226,255,213,0.4)">© 2026 ORA</span>
+</footer>
+
+</body>
+</html>
