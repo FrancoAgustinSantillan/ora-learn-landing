@@ -1,76 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ora-learn.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/english-for-tech</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/english-for-tech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/english-for-tech"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/english-for-tech"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/english-for-tech</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/english-for-tech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/english-for-tech"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/english-for-tech"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/ingles-para-futbolistas</loc>
-    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/ingles-para-futbolistas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/english-for-footballers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/ingles-para-futbolistas"/>    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/english-for-footballers</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/ingles-para-futbolistas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/english-for-footballers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/ingles-para-futbolistas"/>    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/staffing</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/staffing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/staffing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/staffing"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/staffing</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/staffing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/staffing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/staffing"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/quienes-somos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/quienes-somos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/quienes-somos"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/about-us</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/quienes-somos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/about-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/quienes-somos"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog"/>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/valor-ingles-integracion-cultural-futbolista</loc>
-    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/valor-ingles-integracion-cultural-futbolista"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/value-of-english-cultural-integration-footballers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/valor-ingles-integracion-cultural-futbolista"/>    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/value-of-english-cultural-integration-footballers</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/valor-ingles-integracion-cultural-futbolista"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/value-of-english-cultural-integration-footballers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/valor-ingles-integracion-cultural-futbolista"/>    <lastmod>2026-11-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/porque-algunos-adultos-aprenden-idiomas-mas-rapido</loc>
-    <lastmod>2026-11-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/porque-algunos-adultos-aprenden-idiomas-mas-rapido"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/why-some-adults-learn-languages-faster"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/porque-algunos-adultos-aprenden-idiomas-mas-rapido"/>    <lastmod>2026-11-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/why-some-adults-learn-languages-faster</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/porque-algunos-adultos-aprenden-idiomas-mas-rapido"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/why-some-adults-learn-languages-faster"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/porque-algunos-adultos-aprenden-idiomas-mas-rapido"/>    <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/mejor-academia-ingles-empresas-argentina</loc>
-    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/mejor-academia-ingles-empresas-argentina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/best-english-academy-for-companies-in-argentina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/mejor-academia-ingles-empresas-argentina"/>    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/best-english-academy-for-companies-in-argentina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/mejor-academia-ingles-empresas-argentina"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/best-english-academy-for-companies-in-argentina"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/mejor-academia-ingles-empresas-argentina"/>    <lastmod>2026-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/nivel-ingles-ideal-profesional</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/nivel-ingles-ideal-profesional"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/ideal-english-level-for-professionals"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/nivel-ingles-ideal-profesional"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/ideal-english-level-for-professionals</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/nivel-ingles-ideal-profesional"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/ideal-english-level-for-professionals"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/nivel-ingles-ideal-profesional"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/auditoria-interlengua</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/auditoria-interlengua"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/interlanguage-audit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/auditoria-interlengua"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/interlanguage-audit</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/auditoria-interlengua"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/interlanguage-audit"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/auditoria-interlengua"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/andragogia-roi</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/andragogia-roi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/andragogy-roi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/andragogia-roi"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/andragogy-roi</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/andragogia-roi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/andragogy-roi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/andragogia-roi"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/blog/inteligencia-hibrida-idiomas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/inteligencia-hibrida-idiomas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/hybrid-intelligence-language-training"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/inteligencia-hibrida-idiomas"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/blog/hybrid-intelligence-language-training</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/blog/inteligencia-hibrida-idiomas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/blog/hybrid-intelligence-language-training"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/blog/inteligencia-hibrida-idiomas"/>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://ora-learn.com/politica-privacidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/politica-privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/politica-privacidad"/>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/politica-privacidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/politica-privacidad"/>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
