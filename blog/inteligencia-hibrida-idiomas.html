@@ -77,6 +77,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -126,15 +139,24 @@
 
         <p>Hoy en día, la integración de la Inteligencia Artificial en el mundo profesional se convirtió en el estándar, y el campo de la enseñanza de idiomas no es la excepción. La IA ha transformado la experiencia tanto para alumnos como para docentes, trayendo tanto problemas como soluciones.</p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#como-aplicamos-la-inteligencia-hibrida-de-ora">¿Cómo aplicamos la Inteligencia Híbrida de ORA?</a></li>
+            <li><a href="#cuales-son-las-ventajas-de-la-educacion-hibrida-al-estilo-or">¿Cuáles son las ventajas de la educación híbrida al estilo ORA?</a></li>
+            <li><a href="#la-fluidez-corporativa-como-objetivo-final">La fluidez corporativa como objetivo final</a></li>
+          </ol>
+        </nav>
+
         <p>En esta acelerada implementación de IA, se crearon miles de aplicaciones: profesores virtuales, plataformas de enseñanza como Duolingo, chatbots de enseñanza, etc. Toda esta tecnología, sin embargo, no ha logrado realmente reemplazar al profesor sino todo lo contrario. Las personas buscan evitar la experiencia acartonada y solitaria que estas apps producen.</p>
 
         <p>Esta realidad pareciera decirnos que las dos opciones son: tener un profesor hecho con IA, o ir a un instituto presencial a recibir clases de inglés general. En ORA consideramos que esta visión no es suficiente, y quisimos ir más allá para redefinir el concepto de inteligencia híbrida y elevarlo hacia un modelo de capacitación que fusiona la tecnología con el ser humano.</p>
 
-        <h2>¿Cómo aplicamos la Inteligencia Híbrida de ORA?</h2>
+        <h2 id="como-aplicamos-la-inteligencia-hibrida-de-ora">¿Cómo aplicamos la Inteligencia Híbrida de ORA?</h2>
 
         <p>Como mencionamos anteriormente, en ORA lo híbrido no es simplemente alternar entre Zoom y una plataforma de tareas automatizadas. Lo híbrido en ORA se define como un <em>Sistema de Doble Motor (Dual-Engine System)</em>: una fusión sinérgica y colaborativa entre el entrenamiento andragógico de un coach humano y la auditoría analítica de interlengua. Dando como resultado un agente de Inteligencia Artificial que acompaña al profesor y al alumno durante todo el proceso de aprendizaje.</p>
 
-        <h2>¿Cuáles son las ventajas de la educación híbrida al estilo ORA?</h2>
+        <h2 id="cuales-son-las-ventajas-de-la-educacion-hibrida-al-estilo-or">¿Cuáles son las ventajas de la educación híbrida al estilo ORA?</h2>
 
         <p>La diferencia radical de nuestro modelo híbrido es que no utiliza la tecnología para "automatizar" las clases y eliminar el rol del profesor, sino para potenciar la capacidad del docente en detalles y aspectos que son imposibles de detectar por el ser humano en el momento exacto en que acontecen (en especial en clases grupales). Al mantener al profesor (o profesora) en el aula y el motor de IA en el backend colaborando de forma sinérgica, logramos dos ventajas competitivas que ninguna plataforma tradicional puede ofrecer:</p>
 
@@ -150,7 +172,7 @@
 
         <p>Mientras el alumno participa con total libertad en las dinámicas de clase, nuestro motor de IA analiza silenciosamente las transcripciones en el backend para auditar su interlengua, ese sistema lingüístico dinámico y único que tu cerebro va construyendo en su camino hacia el bilingüismo. En lugar de interrumpirte en vivo o ponerte una nota reprobatoria, la IA detecta con precisión matemática cuáles son los calcos del español o las estructuras específicas que están frenando tu fluidez y, de manera automática, te prescribe micro-tareas personalizadas a la medida exacta de tu rol laboral.</p>
 
-        <h2>La fluidez corporativa como objetivo final</h2>
+        <h2 id="la-fluidez-corporativa-como-objetivo-final">La fluidez corporativa como objetivo final</h2>
 
         <p>La verdadera autonomía comunicativa en entornos globales de negocios no se logra repitiendo de memoria, sino entendiendo cómo aprende realmente un adulto y acompañando su evolución con un seguimiento interlingüístico constante. La Inteligencia Híbrida de ORA no sólo capacita; optimiza, cuantifica y transforma el aprendizaje de idiomas en una ventaja competitiva medible para tu empresa.</p>
 

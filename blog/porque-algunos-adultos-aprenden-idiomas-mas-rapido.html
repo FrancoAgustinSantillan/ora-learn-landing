@@ -81,6 +81,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -130,6 +143,15 @@
 
         <p>Aprender un nuevo idioma es una tarea muy difícil para la mayoría de las personas. Sin embargo, hay quienes no se incluyen en este grupo y parecen tener una habilidad superior que les permite entender todo con mayor facilidad y aprender mucho más rápido.</p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#como-funciona-el-cerebro-al-hablar-memoria-declarativa-vs-pr">Cómo funciona el cerebro al hablar: memoria declarativa vs. procedimental</a></li>
+            <li><a href="#sentirse-comodos-en-la-incomodidad">Sentirse cómodos en la incomodidad</a></li>
+            <li><a href="#en-conclusion">En conclusión</a></li>
+          </ol>
+        </nav>
+
         <p>La intención de este artículo es demostrar que esta diferencia no es una cuestión de talento innato o de poseer un "oído especial” para los idiomas basándonos en la investigación y en la evidencia neurocientífica.</p>
 
         <p>Hoy en día, sabemos que no existe en el cerebro una zona dedicada exclusivamente a las lenguas, lo desmiente que existan cerebros “mejores o peores” para los idiomas.</p>
@@ -142,7 +164,7 @@
         </ul>
         <p>Al terminar este artículo, vas a saber cómo tu cerebro (vos) procesa los idiomas y qué podés hacer para acelerar tu aprendizaje.</p>
 
-        <h2>Cómo funciona el cerebro al hablar: memoria declarativa vs. procedimental</h2>
+        <h2 id="como-funciona-el-cerebro-al-hablar-memoria-declarativa-vs-pr">Cómo funciona el cerebro al hablar: memoria declarativa vs. procedimental</h2>
 
         <figure class="article-figure">
           <img src="/assets/blog/adultos-aprenden-idiomas-memorias.webp" alt="Sistemas de memoria: la memoria declarativa (saber qué) y la memoria procedimental (saber cómo) y las estructuras cerebrales de cada una" width="1600" height="1000" loading="lazy">
@@ -174,7 +196,7 @@
 
         <p>Lo mejor es que acá el proceso se vuelve interesante porque entran en juego las emociones, y no todos lo saben.</p>
 
-        <h2>Sentirse cómodos en la incomodidad</h2>
+        <h2 id="sentirse-comodos-en-la-incomodidad">Sentirse cómodos en la incomodidad</h2>
 
         <p>Repetir frases a solas frente al espejo es seguro porque nadie te escucha, y si te equivocas o no te gusta tu pronunciación no pasa nada… pero la vida real no es así. Para que la memoria procedimental automatice la gramática, necesitamos interactuar con otras personas.</p>
 
@@ -192,7 +214,7 @@
 
         <p>Para saber más sobre <a href="/blog/andragogia-roi">Andragogía</a>, te invito a leer nuestro artículo.</p>
 
-        <h2>En conclusión</h2>
+        <h2 id="en-conclusion">En conclusión</h2>
 
         <p>Dominar un idioma en la etapa adulta no depende de un cerebro privilegiado ni de un talento innato. La clave está en entrenar la capacidad de trasladar los conocimientos teóricos de la memoria declarativa hacia los reflejos automáticos de la memoria procedimental.</p>
 

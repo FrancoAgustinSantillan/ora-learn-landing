@@ -79,6 +79,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -126,13 +139,23 @@
     <section class="article-sec" aria-label="Artículo" style="position:relative;background:var(--ora-paper);padding:40px 48px 100px;display:flex;justify-content:center">
       <div class="article-body">
 
-        <h2>1. ¿Qué es la Andragogía y por qué surge?</h2>
+        <h2 id="que-es-la-andragogia-y-por-que-surge">1. ¿Qué es la Andragogía y por qué surge?</h2>
 
         <p>Originalmente, el aprendizaje fue concebido por pensadores como Platón, Aristóteles y Confucio, entre otros, como un proceso de indagación activa centrado en el adulto. Con el tiempo, la influencia de las tradiciones monásticas desplazó este enfoque hacia la instrucción de niños, instaurando un <em>modelo pedagógico basado en la transmisión pasiva y memorística</em>. Sin embargo, en la década de 1970 Malcolm Knowles sistematizó el término Andragogía para devolverle ese rol activo al adulto, definiéndola como "el arte y la ciencia de ayudar a los adultos a aprender, en clara contraposición a la pedagogía, que es la ciencia de enseñar a los niños".</p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#que-es-la-andragogia-y-por-que-surge">¿Qué es la Andragogía y por qué surge?</a></li>
+            <li><a href="#los-pilares-del-aprendizaje-de-adultos">Los pilares del aprendizaje de adultos</a></li>
+            <li><a href="#como-acelera-la-andragogia-la-adquisicion-de-ingles-en-profe">¿Cómo acelera la Andragogía la adquisición de inglés en profesionales?</a></li>
+            <li><a href="#un-nuevo-paradigma-de-capacitacion">Un nuevo paradigma de capacitación</a></li>
+          </ol>
+        </nav>
+
         <p>En la actualidad, el ritmo del cambio social y tecnológico no se equipara con el de la educación. Los conocimientos y habilidades técnicas que se adquieren en la juventud se vuelven casi obsoletos en cuestión de años. Por esta razón, un adulto no necesita que le "transmitan" contenidos fijos; <em>necesita aprender a aprender</em> de forma autónoma a través de una indagación continua.</p>
 
-        <h2>2. Los pilares del aprendizaje de adultos</h2>
+        <h2 id="los-pilares-del-aprendizaje-de-adultos">2. Los pilares del aprendizaje de adultos</h2>
 
         <p>Según la teoría andragógica de Knowles, a medida que una persona madura, su proceso de aprendizaje se reconfigura en torno a cuatro supuestos fundamentales que chocan directamente con la escuela tradicional:</p>
 
@@ -145,7 +168,7 @@
 
         <p>A modo de resumen, está comprobado que un adulto aprende mejor cuando encuentra relevancia en lo que estudia con su realidad profesional y comprueba que puede aplicar esos conocimientos en sus tareas diarias.</p>
 
-        <h2>3. ¿Cómo acelera la Andragogía la adquisición de inglés en profesionales?</h2>
+        <h2 id="como-acelera-la-andragogia-la-adquisicion-de-ingles-en-profe">3. ¿Cómo acelera la Andragogía la adquisición de inglés en profesionales?</h2>
 
         <p>Cuando un profesional requiere resultados inmediatos para interactuar con clientes extranjeros, la pedagogía tradicional falla porque no está diseñada para las necesidades del adulto. En lugar de desarrollar competencias prácticas, los métodos convencionales se basan en una memorización rígida que no prepara al profesional para el desempeño real ni para el habla espontánea en un contexto de negocios dinámico.</p>
 
@@ -163,7 +186,7 @@
 
         <p>Para que el inglés sea útil, el contexto de entrenamiento debe imitar con máxima fidelidad el contexto de aplicación real. La pedagogía clásica fuerza al estudiante a memorizar listas de vocabulario o tablas de conjugaciones verbales aisladas. Es por este motivo que muchos adultos afirman saber inglés pero se bloquean al hablar: nunca han podido asociar lo aprendido con su realidad laboral. Cuando el profesional necesita expresarse bajo presión, su cerebro no encuentra una conexión real entre esa información memorizada y el contexto dinámico de los negocios.</p>
 
-        <h2>Un nuevo paradigma de capacitación</h2>
+        <h2 id="un-nuevo-paradigma-de-capacitacion">Un nuevo paradigma de capacitación</h2>
 
         <p>Por mucho tiempo creímos que aprender un idioma debe ser un camino lineal, largo y lleno de evaluaciones estresantes. Pero para el profesional moderno, el tiempo es el recurso más escaso y la comunicación asertiva es una necesidad laboral.</p>
 

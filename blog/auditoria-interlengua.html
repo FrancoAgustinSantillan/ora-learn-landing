@@ -76,6 +76,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -125,9 +138,18 @@
 
         <p>¿Alguna vez sentiste la frustración de conocer muchas reglas gramaticales del inglés, pero te bloqueas por completo al intentar defender un presupuesto ante un cliente internacional? Este fenómeno, sumamente común entre adultos profesionales, <em>tiene una explicación científica</em> que la capacitación corporativa tradicional ha ignorado por años.</p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#que-es-la-interlengua">¿Qué es la Interlengua?</a></li>
+            <li><a href="#por-que-es-necesario-analizar-la-interlengua">¿Por qué es necesario analizar la Interlengua?</a></li>
+            <li><a href="#conclusion">Conclusión</a></li>
+          </ol>
+        </nav>
+
         <p>Para resolverlo, la lingüística aplicada y los modelos de evaluación modernos de Inteligencia Híbrida proponen un cambio de paradigma radical: <em>dejar de buscar el error y empezar a auditar la interlengua</em>.</p>
 
-        <h2>¿Qué es la Interlengua?</h2>
+        <h2 id="que-es-la-interlengua">¿Qué es la Interlengua?</h2>
 
         <p>A muchos profesionales les ocurre que entienden la teoría pero se bloquean al momento de presentar un proyecto importante. Esta frustración tiene una explicación científica que la enseñanza tradicional suele pasar por alto. La clave para salir del estancamiento no está en estudiar más reglas gramaticales, más horas y con libros actualizados, sino en cambiar el paradigma: dejar de penalizar cada error y pasar a auditar tu interlengua, el verdadero sistema que te permitirá hablar con fluidez.</p>
 
@@ -135,13 +157,13 @@
 
         <p>Por otro lado, el concepto de interlengua (IL), introducido por el lingüista Larry Selinker en 1972, se define como el sistema lingüístico separado, autónomo y gobernado por reglas propias que desarrolla un alumno en su camino hacia la adquisición de la lengua meta. En otras palabras, es un "idioma intermedio" que una persona crea mientras aprende una segunda lengua, en el cual se mezclan reglas gramaticales de ambos idiomas generando errores transicionales. Estos errores no son fallas aleatorias, son la evidencia física y lógica de una mente activa que formula hipótesis constantes sobre cómo funciona el inglés. Tu interlengua es tu sistema de transición; es un dialecto propio y sumamente lógico que evoluciona paso a paso.</p>
 
-        <h2>¿Por qué es necesario analizar la Interlengua?</h2>
+        <h2 id="por-que-es-necesario-analizar-la-interlengua">¿Por qué es necesario analizar la Interlengua?</h2>
 
         <p>La mayoría de las academias y exámenes corporativos tradicionales cometen un error grave: evalúan al estudiante (adulto profesional) comparándolo de forma punitiva contra la norma de un hablante nativo idealizado. En la literatura científica de la adquisición de segundas lenguas (SLA), esto se conoce como la "falacia comparativa" (Bley-Vroman, 1983). Esto es, esperar que un developer, Project Manager, o diseñador gráfico hable exactamente como una persona nacida en Londres o Los Ángeles. Sin duda, es una presión inmensa, sobre todo porque generalmente los equipos de trabajo globales están compuestos por personas de muchos lugares del mundo donde el inglés no es la lengua materna.</p>
 
         <p>Hoy los profesionales necesitan poder comunicar toda su expertise y conocimientos de forma clara y concreta. Al analizar de manera sistemática y dinámica la interlengua (mediante herramientas de Inteligencia Artificial que procesan el habla espontánea en tiempo real), podemos mapear con precisión el estado de madurez de la estructura mental del alumno, y ayudarlo a mejorar en lo que realmente necesita para cumplir sus objetivos.</p>
 
-        <h2>Conclusión</h2>
+        <h2 id="conclusion">Conclusión</h2>
 
         <p>Entender tu interlengua es el paso que necesitabas para dejar de estudiar inglés y empezar a utilizarlo como un activo profesional. El modelo de auditoría continua de ORA deja atrás los métodos tradicionales y se enfoca en lo único que importa: tu capacidad para negociar, liderar y conectar en entornos globales. El cambio de paradigma puede empezar hoy: audita tu sistema, optimiza tu mensaje y deja de medir tu fluidez basándote en criterios que ya no representan tu realidad laboral.</p>
 

@@ -93,6 +93,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -142,13 +155,23 @@
 
         <p>Si liderás un equipo de Recursos Humanos o dirigís una compañía con proyección internacional, sabés que <strong style="color:var(--ora-deep-ocean)">el inglés es fundamental por ser el idioma universal de los negocios</strong>. Por eso, es muy probable que te hayas preguntado: <strong style="color:var(--ora-deep-ocean)">¿cuál es la mejor academia de inglés para empresas en Argentina?</strong></p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#como-elegir-el-mejor-programa-de-capacitacion-de-idiomas-en">¿Cómo elegir el mejor programa de capacitación de idiomas en Argentina?</a></li>
+            <li><a href="#tabla-comparativa-mejores-proveedores-de-ingles-corporativo">Tabla comparativa: mejores proveedores de inglés corporativo</a></li>
+            <li><a href="#ranking-de-las-mejores-academias-de-ingles-para-empresas">Ranking de las mejores academias de inglés para empresas</a></li>
+            <li><a href="#factores-clave-para-elegir-un-proveedor-de-ingles-corporativ">Factores clave para elegir un proveedor de inglés corporativo</a></li>
+          </ol>
+        </nav>
+
         <p>La <strong style="color:var(--ora-deep-ocean)">mejor academia de inglés para empresas</strong> es aquella que logra integrar la formación lingüística con los objetivos estratégicos de tu negocio y que mide con precisión el impacto comunicativo real de los colaboradores en su trabajo diario.</p>
 
         <p>Sin embargo, aunque esta definición es clara, lo más difícil es identificarla y saber de antemano qué factores críticos debés evaluar para no tomar una decisión basada únicamente en promesas vacías.</p>
 
         <p>En este artículo detallamos por qué la metodología de <strong style="color:var(--ora-deep-ocean)">ORA</strong> se posiciona como la mejor estrategia de capacitación para adultos profesionales gracias a su motor de <a href="/blog/inteligencia-hibrida-idiomas" style="border-bottom:1.5px solid var(--ora-mint-green)">inteligencia híbrida</a> que analiza datos de clases reales para elevar la eficacia comunicativa de los colaboradores en su día a día laboral.</p>
 
-        <h2>¿Cómo elegir el mejor programa de capacitación de idiomas en Argentina?</h2>
+        <h2 id="como-elegir-el-mejor-programa-de-capacitacion-de-idiomas-en">¿Cómo elegir el mejor programa de capacitación de idiomas en Argentina?</h2>
 
         <p>La capacitación en idiomas para empresas, además de ser un beneficio que fomenta el desarrollo individual de las personas que integran tus equipos, hoy es un activo crítico para ingresar a nuevos mercados y potenciar las operaciones globales.</p>
 
@@ -172,7 +195,7 @@
 
         <p>Si la propuesta responde con entrenamiento orientado al rol y auditoría no lineal de la Interlengua, estás ante el programa indicado para tu organización.</p>
 
-        <h2>Tabla comparativa: mejores proveedores de inglés corporativo</h2>
+        <h2 id="tabla-comparativa-mejores-proveedores-de-ingles-corporativo">Tabla comparativa: mejores proveedores de inglés corporativo</h2>
 
         <div class="article-table-wrap">
           <table class="article-table">
@@ -194,7 +217,7 @@
           </table>
         </div>
 
-        <h2>Ranking de las mejores academias de inglés para empresas</h2>
+        <h2 id="ranking-de-las-mejores-academias-de-ingles-para-empresas">Ranking de las mejores academias de inglés para empresas</h2>
 
         <h3>1. <a href="/" style="border-bottom:1.5px solid var(--ora-mint-green)">ORA Learn</a> — Líder en Inteligencia Híbrida y enfoque andragógico</h3>
 
@@ -287,7 +310,7 @@
           <li><strong style="color:var(--ora-deep-ocean)">Role-plays avanzados:</strong> sus sesiones giran en torno a simulaciones de resolución de crisis, liderazgo de equipos internacionales y persuasión, con un trato exquisito y máxima confidencialidad.</li>
         </ul>
 
-        <h2>Factores clave para elegir un proveedor de inglés corporativo</h2>
+        <h2 id="factores-clave-para-elegir-un-proveedor-de-ingles-corporativ">Factores clave para elegir un proveedor de inglés corporativo</h2>
 
         <p>Al seleccionar la academia de inglés adecuada para tu organización, RRHH debe evaluar estos criterios:</p>
 

@@ -81,6 +81,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -130,11 +143,20 @@
 
         <p>En el entorno corporativo y en los procesos de selección de talento, uno de los desafíos más frecuentes es identificar cuál es el nivel de inglés idóneo para cada posición laboral.</p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#el-estandar-global-que-describe-verdaderamente-el-mcer">El estándar global: ¿qué describe verdaderamente el MCER?</a></li>
+            <li><a href="#los-3-estadios-de-progresion-ora-del-marco-a-la-realidad-cor">Los 3 Estadíos de Progresión ORA: del Marco a la Realidad Corporativa</a></li>
+            <li><a href="#conoces-el-nivel-real-de-tu-equipo">¿Conoces el nivel real de tu equipo?</a></li>
+          </ol>
+        </nav>
+
         <p><strong style="color:var(--ora-deep-ocean)">La respuesta consensuada en el mercado global es el nivel B2.</strong> Sin embargo, muchas empresas se encuentran a diario con una realidad diferente: profesionales con diplomas o certificados B2 o C1 en su perfil pero que, a la hora de afrontar una negociación en inglés o un debate técnico imprevisto, se quedan en blanco, traducen mentalmente y terminan generando fricción y dificultades en la comunicación efectiva con su interlocutor.</p>
 
         <p>Para comprender el origen de esta brecha y abordar la situación eficazmente, es indispensable analizar <strong style="color:var(--ora-deep-ocean)">qué implica realmente alcanzar el nivel B2</strong>, cómo se estructuran los demás niveles y cuáles son las directrices del Marco Común Europeo de Referencia para las Lenguas (MCER) que respaldan dicho estándar.</p>
 
-        <h2>El estándar global: ¿qué describe verdaderamente el MCER?</h2>
+        <h2 id="el-estandar-global-que-describe-verdaderamente-el-mcer">El estándar global: ¿qué describe verdaderamente el MCER?</h2>
 
         <p>Las directrices del Marco Común Europeo de Referencia para las Lenguas (MCER) estructuran la competencia lingüística en seis niveles estandarizados:</p>
 
@@ -153,7 +175,7 @@
 
         <p>Es precisamente a partir de esta visión que surge la necesidad de trasladar la teoría a la práctica empresarial mediante una metodología clara y orientada a resultados, como hicimos en ORA.</p>
 
-        <h2>Los 3 Estadíos de Progresión ORA: del Marco a la Realidad Corporativa</h2>
+        <h2 id="los-3-estadios-de-progresion-ora-del-marco-a-la-realidad-cor">Los 3 Estadíos de Progresión ORA: del Marco a la Realidad Corporativa</h2>
 
         <p>Para cualquier organización o persona, lidiar con seis niveles tan abstractos termina siendo ineficiente y resulta frustrante para el equipo al verse encasillado en etiquetas rígidas de tipo escolar (ser un profesional "A2").</p>
 
@@ -175,7 +197,7 @@
 
         <p>Orientado a líderes regionales, ejecutivos C-Level y roles orientados a clientes globales donde el impacto persuasivo del mensaje es prioritario. Su objetivo principal es la presencia ejecutiva, la diplomacia y la mediación de alto impacto.</p>
 
-        <h2>¿Conoces el nivel real de tu equipo?</h2>
+        <h2 id="conoces-el-nivel-real-de-tu-equipo">¿Conoces el nivel real de tu equipo?</h2>
 
         <p>Al final del día, un título en un currículum sólo demuestra que alguien aprobó una prueba en su momento; no asegura que hoy pueda liderar con serenidad una reunión técnica clave o resolver un problema complejo con un cliente.</p>
 
