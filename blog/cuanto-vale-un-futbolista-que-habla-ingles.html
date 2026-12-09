@@ -88,6 +88,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -138,12 +151,21 @@
     <section class="article-sec" aria-label="Artículo" style="position:relative;background:var(--ora-paper);padding:40px 48px 100px;display:flex;justify-content:center">
       <div class="article-body">
         <p>Sabemos que el mercado de pases internacional de jugadores de fútbol mueve mucha inversión, y para la gran mayoría de clubes latinoamericanos, la exportación de talentos es uno de los ingresos económicos principales.</p>
+
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#derechos-de-formacion-y-mecanismo-de-solidaridad-fifa-como-g">Derechos de formación y mecanismo de solidaridad FIFA ¿cómo generan ingresos para los clubes semilleros?</a></li>
+            <li><a href="#caso-julian-alvarez-cuanto-ganaron-sus-clubes-formadores-en">Caso Julián Álvarez: cuánto ganaron sus clubes formadores en cada traspaso</a></li>
+            <li><a href="#referencias-y-fuentes-para-profundizar">Referencias y fuentes para profundizar</a></li>
+          </ol>
+        </nav>
         <p>Según una nota de <a href="https://www.tycsports.com/futbol-internacional/fifa-mercado-de-pases-record-argentina-lidera-ranking-clave-id711716.html" target="_blank" rel="noopener noreferrer" style="border-bottom:1.5px solid var(--ora-mint-green)">TyC Sports</a>, Argentina fue el país que más jugadores transfirió al exterior en 2026, con Inglaterra liderando la lista de interesados con un gasto superior a 360 millones de dólares.</p>
         <p>Pero acá surge una pregunta incómoda. ¿Cuántos de esos talentos logran consolidarse y cuántos regresan antes de cumplir su segundo año en Europa o USA?</p>
         <p>Sacando a los cracks de la ecuación, los clubes formativos deben considerar que el éxito de un jugador profesional no depende solo de sus habilidades con los pies. Es decir, los clubes que forman a los jugadores en aspectos externos al deporte en sí (nutrición, control emocional, comunicación, entre otros), son aquellos que se aseguran un retorno de su inversión.</p>
-        <h2>Derechos de formación y mecanismo de solidaridad FIFA ¿cómo generan ingresos para los clubes semilleros?</h2>
+        <h2 id="derechos-de-formacion-y-mecanismo-de-solidaridad-fifa-como-g">Derechos de formación y mecanismo de solidaridad FIFA ¿cómo generan ingresos para los clubes semilleros?</h2>
         <p>Para los clubes semilleros, formar talento es (además de un gran orgullo) una inversión a largo plazo. La FIFA protege este trabajo mediante dos vías. La primera es la indemnización por formación, que paga un monto fijo por los años entrenados (entre los 12 y 21 años) cuando un juvenil firma su primer contrato profesional en el exterior o cambia de club libre antes de los 23. La segunda es el mecanismo de solidaridad, el verdadero motor de ingresos pasivos. Este sistema retiene el 5 % de cada venta internacional durante toda la carrera del futbolista para repartirlo entre todos los clubes que lo educaron desde los 12 hasta los 23 años.</p>
-        <h2>Caso Julián Álvarez: cuánto ganaron sus clubes formadores en cada traspaso</h2>
+        <h2 id="caso-julian-alvarez-cuanto-ganaron-sus-clubes-formadores-en">Caso Julián Álvarez: cuánto ganaron sus clubes formadores en cada traspaso</h2>
         <p>El recorrido de Julián Álvarez demuestra el valor de preparar jugadores listos para triunfar en Europa. Cuando River Plate lo vendió al Manchester City (2022) y luego el club inglés lo transfirió al Atlético de Madrid (2024), cada operación activó el 5 % de solidaridad. Así, el Club Atlético Calchín —donde jugó hasta los 15 años— recibió cerca de 650.000 euros acumulados sin intervenir en las negociaciones. A su vez, Deportivo Atalaya sumó unos 350.000 euros por solidaridad al millón de dólares pactado con River, y el propio River Plate cobró alrededor de 3 millones por su etapa formativa en la segunda venta. Capacitar bien a un juvenil asegura ingresos cada vez que brilla y es transferido.</p>
 
         <div class="article-cta">
@@ -152,7 +174,7 @@
           <a href="/ingles-para-futbolistas">Agendá una reunión con nuestro equipo</a>
         </div>
 
-        <h2>Referencias y fuentes para profundizar</h2>
+        <h2 id="referencias-y-fuentes-para-profundizar">Referencias y fuentes para profundizar</h2>
         <h3>Normativa oficial de la FIFA</h3>
         <ul>
           <li><strong style="color:var(--ora-deep-ocean)">Reglamento sobre el Estatuto y la Transferencia de Jugadores (RETJ):</strong> Consulta los artículos 20 y 21 (junto con los Anexos 4 y 5) en el Reglamento sobre el Estatuto y la Transferencia de Jugadores de la FIFA, donde se detallan las tablas de categorías para la indemnización por formación y el cálculo del 5 % del mecanismo de solidaridad.<br><a href="https://www.sennferrero.com/wp-content/uploads/2025/10/Reglamento-sobre-el-Estatuto-y-la-Transferencia-de-Jugadores.pdf" target="_blank" rel="noopener noreferrer" style="border-bottom:1.5px solid var(--ora-mint-green)">Reglamento sobre el Estatuto y la Transferencia de Jugadores (RETJ)</a></li>

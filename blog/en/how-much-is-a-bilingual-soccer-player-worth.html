@@ -88,6 +88,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -138,12 +151,21 @@
     <section class="article-sec" aria-label="Article" style="position:relative;background:var(--ora-paper);padding:40px 48px 100px;display:flex;justify-content:center">
       <div class="article-body">
         <p>We know that the international transfer market for soccer players moves a vast amount of money, and for the vast majority of Latin American clubs, exporting talent is one of their main sources of economic revenue.</p>
+
+        <nav class="toc" aria-label="Table of contents">
+          <p class="toc-title">In this article</p>
+          <ol>
+            <li><a href="#fifa-training-compensation-and-solidarity-mechanism-how-they">FIFA Training Compensation and Solidarity Mechanism: How They Generate Income</a></li>
+            <li><a href="#the-julian-alvarez-case-how-much-his-youth-development-clubs">The Julián Álvarez Case: How Much His Youth Development Clubs Earned in Each Transfer</a></li>
+            <li><a href="#references-and-sources-for-further-reading">References and Sources for Further Reading</a></li>
+          </ol>
+        </nav>
         <p>According to an article by <a href="https://www.tycsports.com/futbol-internacional/fifa-mercado-de-pases-record-argentina-lidera-ranking-clave-id711716.html" target="_blank" rel="noopener noreferrer" style="border-bottom:1.5px solid var(--ora-mint-green)">TyC Sports</a>, Argentina was the country that transferred the most players abroad in 2026, with England leading the list of interested parties with spending of over 360 million dollars.</p>
         <p>But here comes an uncomfortable question: How many of these talents manage to consolidate themselves, and how many return before completing their second year in Europe or the USA?</p>
         <p>Leaving the superstars out of the equation, youth development clubs must consider that a professional player's success does not depend solely on their skills on the field. In other words, clubs that train players in aspects external to the sport itself (nutrition, emotional management, communication, among others) are the ones that secure a return on their investment.</p>
-        <h2>FIFA Training Compensation and Solidarity Mechanism: How They Generate Income</h2>
+        <h2 id="fifa-training-compensation-and-solidarity-mechanism-how-they">FIFA Training Compensation and Solidarity Mechanism: How They Generate Income</h2>
         <p>For feeder clubs, developing talent is not only a matter of sporting pride, but also a long-term investment. FIFA protects this work through two avenues: training compensation, which pays a fixed amount for the years trained (between ages 12 and 21) when a youth player signs their first professional contract abroad or changes clubs as a free agent before age 23; and the solidarity mechanism, the true engine of passive income. This system retains 5% of each international transfer fee throughout the footballer's entire career to distribute among all the clubs that educated them from ages 12 to 23.</p>
-        <h2>The Julián Álvarez Case: How Much His Youth Development Clubs Earned in Each Transfer</h2>
+        <h2 id="the-julian-alvarez-case-how-much-his-youth-development-clubs">The Julián Álvarez Case: How Much His Youth Development Clubs Earned in Each Transfer</h2>
         <p>The trajectory of Julián Álvarez demonstrates the value of preparing players ready to succeed in Europe. When River Plate sold him to Manchester City (2022) and later the English club transferred him to Atlético de Madrid (2024), each operation activated the 5% solidarity mechanism. Thus, Club Atlético Calchín —where he played until age 15— received nearly 650,000 cumulative euros without participating in the negotiations. Meanwhile, Deportivo Atalaya added around 350,000 euros in solidarity on top of the 1 million dollar agreement with River, and River Plate itself collected around 3 million euros for its training stage in the second sale. Training a youth player well ensures income every time they excel and get transferred.</p>
 
         <div class="article-cta">
@@ -152,7 +174,7 @@
           <a href="/ingles-para-futbolistas">Schedule a meeting with our team</a>
         </div>
 
-        <h2>References and Sources for Further Reading</h2>
+        <h2 id="references-and-sources-for-further-reading">References and Sources for Further Reading</h2>
         <h3>Official FIFA Regulations</h3>
         <ul>
           <li><strong style="color:var(--ora-deep-ocean)">Regulations on the Status and Transfer of Players (RSTP):</strong> See Articles 20 and 21 (along with Annexes 4 and 5) in the FIFA Regulations on the Status and Transfer of Players, which detail the category tables for training compensation and the calculation of the 5% solidarity mechanism.<br><a href="https://www.sennferrero.com/wp-content/uploads/2025/10/Reglamento-sobre-el-Estatuto-y-la-Transferencia-de-Jugadores.pdf" target="_blank" rel="noopener noreferrer" style="border-bottom:1.5px solid var(--ora-mint-green)">Regulations on the Status and Transfer of Players (RSTP)</a></li>
