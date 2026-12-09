@@ -86,6 +86,19 @@
     .article-sec{padding:0 24px 64px !important}
     .article-thumb{height:190px !important}
   }
+  /* ── TABLA DE CONTENIDOS ── */
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .article-body h2{scroll-margin-top:110px}
+  .toc{margin:0 0 36px;padding:28px 32px;background:var(--surface-glass-light);backdrop-filter:blur(21.6px);-webkit-backdrop-filter:blur(21.6px);box-shadow:var(--glass-shadow-light);border:1px solid rgba(0,62,71,0.14);border-radius:25px}
+  .article-body .toc-title{margin:0 0 14px;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ora-deep-ocean)}
+  .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:toc}
+  .toc li{counter-increment:toc;margin:0}
+  .toc a{display:flex;align-items:baseline;gap:14px;padding:9px 12px;margin:0 -12px;border-radius:14px;font-family:var(--font-display);font-weight:500;font-size:16px;line-height:1.4;color:var(--ora-deep-ocean);transition:background 180ms ease}
+  .toc a::before{content:counter(toc,decimal-leading-zero);flex-shrink:0;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:3px 8px;border-radius:999px}
+  .toc a:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+  .toc a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:2px}
+  @media (max-width:768px){.toc{padding:22px 20px}.toc a{font-size:15px}}
 </style>
 <link rel="stylesheet" href="/nav-mobile.css">
 <script src="/nav-mobile.js" defer></script>
@@ -137,6 +150,14 @@
 
         <p>Según el relevamiento de Futbolistas Argentinos por el Mundo (AXEM), existe un total de 8.026 jugadores argentinos (hombres y mujeres) registrados en el exterior, de los cuales, el 20% aproximadamente emigra a países de habla inglesa (Estados Unidos, Australia, Inglaterra), aunque el 70% se registra en UEFA (donde el inglés suele ser la lingua franca por excelencia, excepto en España).</p>
 
+        <nav class="toc" aria-label="Tabla de contenidos">
+          <p class="toc-title">En este artículo</p>
+          <ol>
+            <li><a href="#adaptacion-cultural">Adaptación cultural</a></li>
+            <li><a href="#capacitacion-de-ingles-para-futbolistas">Capacitación de inglés para futbolistas</a></li>
+          </ol>
+        </nav>
+
         <p>Frente a esta gran exportación de jugadores, aparecen dos pregunta importantes de responder para muchos clubes o agentes representantes:</p>
 
         <ol>
@@ -144,7 +165,7 @@
           <li>¿Están los jugadores preparados para adaptarse a la cultura de otro país?</li>
         </ol>
 
-        <h2>Adaptación cultural</h2>
+        <h2 id="adaptacion-cultural">Adaptación cultural</h2>
 
         <p>En términos prácticos, adaptarse no consiste solo en tolerar el invierno o soportar más de una temporada lejos de la familia o los amigos; adaptarse culturalmente para un futbolista implica también la capacidad de construir una autonomía operativa dentro de un vestuario y un entorno social fuera del ámbito deportivo.</p>
 
@@ -162,7 +183,7 @@
 
         <p>No hay datos estadísticos públicos que midan la competencia lingüística de las divisiones inferiores en el fútbol argentino, pero la opinión general es clara: la preparación cultural suele empezar cuando el pasaje de avión ya está comprado. El deportista viaja con el bolso lleno de ilusiones, pero sin herramientas para interactuar.</p>
 
-        <h2>Capacitación de inglés para futbolistas</h2>
+        <h2 id="capacitacion-de-ingles-para-futbolistas">Capacitación de inglés para futbolistas</h2>
 
         <p>Los datos del mercado confirman que el fútbol argentino transfiere más de 8.000 profesionales a ligas del exterior. Sin embargo, quien emigra sin herramientas comunicativas para adaptarse al entorno cultural y humano suele quedar marginado, y aumenta el riesgo de un regreso prematuro al terminar la temporada.</p>
 
