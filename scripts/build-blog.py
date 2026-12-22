@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Regenera las tarjetas de blog: la home (3 más recientes) y blog.html (todas).
+"""Regenera las tarjetas de blog (español e inglés).
 
-Lee los metadatos de cada blog/*.html (og:title, description, og:image,
-article:section, article:published_time y el "<time> · N min" del hero) y
-reemplaza lo que hay entre <!-- BLOG-LATEST:START --> y <!-- BLOG-LATEST:END -->
-en index.html y en blog.html. Sin dependencias externas.
+Español: lee blog/*.html y rellena index.html (3 más recientes) y blog.html (todas).
+Inglés:  lee en/blog/*.html y rellena en/index.html (3 más recientes) y en/blog.html (todas).
+
+Toma los metadatos de cada artículo (og:title, description, og:image, article:section,
+article:published_time y el "<time> · N min" del hero) y reemplaza lo que hay entre
+<!-- BLOG-LATEST:START --> y <!-- BLOG-LATEST:END --> en cada archivo. Sin dependencias.
 Uso: python3 scripts/build-blog.py
 """
 import glob, io, os, re, sys
@@ -19,7 +21,7 @@ def meta(html, attr, name):
     return m.group(1) if m else None
 
 
-def read_post(path):
+def read_post(path, prefix):
     html = io.open(path, encoding='utf-8').read()
     slug = os.path.splitext(os.path.basename(path))[0]
     date = meta(html, 'property', 'article:published_time')
@@ -27,16 +29,17 @@ def read_post(path):
     desc = meta(html, 'name', 'description')
     image = meta(html, 'property', 'og:image')
     section = meta(html, 'property', 'article:section')
+    # sirve para "5 min de lectura" (es) y "5 min read" (en)
     when = re.search(r'<time datetime="[^"]*">([^<]*)</time>\s*·\s*(\d+)\s*min', html)
     if not (date and title and desc and image and section and when):
         print('AVISO: %s sin metadatos completos, se omite' % path, file=sys.stderr)
         return None
-    return dict(slug=slug, date=date, title=title, desc=desc,
+    return dict(prefix=prefix, slug=slug, date=date, title=title, desc=desc,
                 image=re.sub(r'^https?://[^/]+', '', image), section=section,
                 when='%s · %s min' % (when.group(1).strip(), when.group(2)))
 
 
-CARD = '''      <a href="/blog/{slug}" class="blog-card">
+CARD = '''      <a href="{prefix}/{slug}" class="blog-card">
         <img class="blog-thumb" src="{image}" alt="" loading="lazy" decoding="async">
         <div style="display:flex;flex-direction:column;gap:14px;padding:28px">
           <span style="align-self:flex-start;font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:0.04em;color:var(--ora-deep-ocean);background:rgba(52,147,117,0.14);padding:5px 12px;border-radius:999px">{section}</span>
@@ -60,14 +63,27 @@ def inject(path, cards):
         io.open(path, 'w', encoding='utf-8', newline='').write(new)
 
 
-def main():
-    posts = [p for p in (read_post(f) for f in glob.glob(os.path.join(ROOT, 'blog', '*.html'))) if p]
+def load(folder, prefix):
+    posts = [p for p in (read_post(f, prefix) for f in glob.glob(os.path.join(ROOT, folder, '*.html'))) if p]
     posts.sort(key=lambda p: p['date'], reverse=True)
-    home = '\n'.join(CARD.format(h='h3', **p) for p in posts[:COUNT_HOME])
-    index = '\n'.join(CARD.format(h='h2', **p) for p in posts)
-    inject(os.path.join(ROOT, 'index.html'), home)
-    inject(os.path.join(ROOT, 'blog.html'), index)
-    print('Home: %s | Blog: %d artículos' % (', '.join(p['slug'] for p in posts[:COUNT_HOME]), len(posts)))
+    return posts
+
+
+def cards(posts, heading):
+    return '\n'.join(CARD.format(h=heading, **p) for p in posts)
+
+
+def main():
+    es = load('blog', '/blog')
+    inject(os.path.join(ROOT, 'index.html'), cards(es[:COUNT_HOME], 'h3'))
+    inject(os.path.join(ROOT, 'blog.html'), cards(es, 'h2'))
+    msg = 'ES: home %s | blog %d' % (', '.join(p['slug'] for p in es[:COUNT_HOME]), len(es))
+    if os.path.isdir(os.path.join(ROOT, 'en', 'blog')):
+        en = load(os.path.join('en', 'blog'), '/en/blog')
+        inject(os.path.join(ROOT, 'en', 'index.html'), cards(en[:COUNT_HOME], 'h3'))
+        inject(os.path.join(ROOT, 'en', 'blog.html'), cards(en, 'h2'))
+        msg += ' || EN: home %s | blog %d' % (', '.join(p['slug'] for p in en[:COUNT_HOME]), len(en))
+    print(msg)
 
 
 if __name__ == '__main__':
