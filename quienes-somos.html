@@ -415,10 +415,11 @@
   // Snap animado por secciones (solo desktop con mouse y sin reduced-motion)
   var mq = window.matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
   var reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
-  var animating = false, targets = [];
+  var animating = false, targets = [], stops = [];
 
   function compute() {
-    targets = Array.prototype.map.call(document.querySelectorAll('[data-snap-stop]'), function (el) {
+    stops = Array.prototype.slice.call(document.querySelectorAll('[data-snap-stop]'));
+    targets = stops.map(function (el) {
       return Math.max(0, el.getBoundingClientRect().top + window.scrollY - HEADER);
     });
   }
@@ -427,23 +428,37 @@
     targets.forEach(function (t, i) { if (y >= t - 5) idx = i; });
     return idx;
   }
+  var lastWheel = 0;
+  var GAP = 220;   // ms sin eventos de rueda para considerar que empezó un gesto nuevo (corta la inercia del trackpad)
+  var DUR = 1100;  // ms que tarda la tarjeta en subir
   function animateTo(target, dur) {
     var start = window.scrollY, change = target - start, t0 = null;
     animating = true;
     requestAnimationFrame(function step(ts) {
       if (!t0) t0 = ts;
       var t = Math.min((ts - t0) / dur, 1);
-      window.scrollTo(0, start + change * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(step); else animating = false;
+      var k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // easeInOutCubic
+      window.scrollTo(0, start + change * k);
+      if (t < 1) requestAnimationFrame(step);
+      else { animating = false; lastWheel = performance.now(); }
     });
   }
   function onWheel(e) {
     if (!mq.matches || reduce.matches || e.ctrlKey) return;
-    e.preventDefault();
-    if (animating) return;
+    var now = performance.now(), gap = now - lastWheel;
     compute();
-    var idx = current(), next = Math.min(Math.max(idx + (e.deltaY > 0 ? 1 : -1), 0), targets.length - 1);
-    if (next !== idx) animateTo(targets[next], 900);
+    var idx = current(), down = e.deltaY > 0, el = stops[idx];
+    // Sección más alta que la pantalla: scroll normal hasta llegar a su borde, y recién ahí salta.
+    if (!animating && el && el.classList.contains('snap-card') && el.offsetHeight > window.innerHeight + 40) {
+      if (down && el.getBoundingClientRect().bottom > window.innerHeight + 8) { lastWheel = now; return; }
+      if (!down && window.scrollY - targets[idx] > 8) { lastWheel = now; return; }
+    }
+    e.preventDefault();
+    lastWheel = now;
+    // Un solo salto por gesto: mientras lleguen eventos seguidos (rueda o inercia del trackpad) no se hace nada.
+    if (animating || gap < GAP || Math.abs(e.deltaY) < 4) return;
+    var next = Math.min(Math.max(idx + (down ? 1 : -1), 0), targets.length - 1);
+    if (next !== idx) animateTo(targets[next], DUR);
   }
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('resize', compute);
