@@ -1,13 +1,11 @@
-// Botón de idioma. Se arma solo con los <link rel="alternate" hreflang="..."> del <head>:
-// si la página tiene versión en otro idioma, muestra un link a esa versión; si no, no muestra nada.
-// Es un <a href> real (rastreable por buscadores), no un botón con JavaScript.
+// Selector de idioma ES | EN. Se arma solo con los <link rel="alternate" hreflang="..."> del <head>:
+// si la página tiene versión en otro idioma, muestra los dos idiomas, con el actual marcado; si no, no muestra nada.
+// El otro idioma es un <a href> real (rastreable por buscadores), no un botón con JavaScript.
 (function () {
   var LANGS = {
     es: { code: 'ES', name: 'Español', label: 'Ver esta página en español' },
     en: { code: 'EN', name: 'English', label: 'View this page in English' }
   };
-  var GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg>';
-
   function current() {
     return (document.documentElement.lang || 'es').toLowerCase().split('-')[0];
   }
@@ -42,17 +40,48 @@
     if (document.querySelector('.lang-switch')) return;
     var alt = find();
     if (!alt) return;
-    var L = LANGS[alt.lang];
-    var a = document.createElement('a');
+    var cur = alt.lang === 'es' ? 'en' : 'es';
+    var a = document.createElement('div');
     a.className = 'lang-switch';
-    a.href = alt.href;
-    a.setAttribute('hreflang', alt.lang);
-    a.setAttribute('lang', alt.lang);
-    a.setAttribute('aria-label', L.label);
-    a.setAttribute('title', L.name);
-    a.innerHTML = GLOBE + '<span>' + L.code + '</span>';
-    a.addEventListener('click', function () {
-      try { localStorage.setItem('ora-lang', alt.lang); } catch (e) {}
+    a.setAttribute('role', 'group');
+    a.setAttribute('aria-label', cur === 'es' ? 'Idioma' : 'Language');
+    a.setAttribute('data-active', cur);
+
+    var lens = document.createElement('span');
+    lens.className = 'lang-switch__lens';
+    lens.setAttribute('aria-hidden', 'true');
+    a.appendChild(lens);
+
+    ['es', 'en'].forEach(function (l) {
+      var isCur = l === cur;
+      var o = document.createElement(isCur ? 'span' : 'a');
+      o.className = 'lang-switch__opt';
+      o.lang = l;
+      o.title = LANGS[l].name;
+      o.textContent = LANGS[l].code;
+      if (isCur) {
+        o.setAttribute('aria-current', 'true');
+      } else {
+        o.href = alt.href;
+        o.setAttribute('hreflang', l);
+        o.setAttribute('aria-label', LANGS[l].label);
+        o.addEventListener('click', function (e) {
+          try { localStorage.setItem('ora-lang', l); } catch (err) {}
+          // Abrir en otra pestaña, o sin animaciones: el link se comporta como siempre.
+          if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          e.preventDefault();
+          a.classList.add('is-moving');
+          a.setAttribute('data-active', l);
+          setTimeout(function () { location.href = o.href; }, 260);
+        });
+      }
+      a.appendChild(o);
+    });
+    // Al volver con "atrás", el navegador puede mostrar la página guardada: dejar la lente en su lugar.
+    window.addEventListener('pageshow', function () {
+      a.classList.remove('is-moving');
+      a.setAttribute('data-active', cur);
     });
     document.body.appendChild(a);
     position(a);
