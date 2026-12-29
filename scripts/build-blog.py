@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Regenera las tarjetas de blog (español e inglés).
 
-Español: lee blog/*.html y rellena index.html y english-for-tech.html (3 más recientes) y blog.html (todas).
-Inglés:  lee en/blog/*.html y rellena en/index.html y en/english-for-tech.html (3 más recientes) y en/blog.html (todas).
+Español: lee blog/*.html y rellena index.html, english-for-tech.html e ingles-para-futbolistas.html (3 más recientes) y blog.html (todas).
+Inglés:  lee en/blog/*.html y rellena en/index.html, en/english-for-tech.html y en/english-for-footballers.html (3 más recientes) y en/blog.html (todas).
 
 Toma los metadatos de cada artículo (og:title, description, og:image, article:section,
 article:published_time y el "<time> · N min" del hero) y reemplaza lo que hay entre
@@ -78,12 +78,14 @@ def main():
     inject(os.path.join(ROOT, 'index.html'), cards(es[:COUNT_HOME], 'h3'))
     inject(os.path.join(ROOT, 'blog.html'), cards(es, 'h2'))
     inject(os.path.join(ROOT, 'english-for-tech.html'), cards(es[:COUNT_HOME], 'h3'))
+    inject(os.path.join(ROOT, 'ingles-para-futbolistas.html'), cards(es[:COUNT_HOME], 'h3'))
     msg = 'ES: home %s | blog %d' % (', '.join(p['slug'] for p in es[:COUNT_HOME]), len(es))
     if os.path.isdir(os.path.join(ROOT, 'en', 'blog')):
         en = load(os.path.join('en', 'blog'), '/en/blog')
         inject(os.path.join(ROOT, 'en', 'index.html'), cards(en[:COUNT_HOME], 'h3'))
         inject(os.path.join(ROOT, 'en', 'blog.html'), cards(en, 'h2'))
         inject(os.path.join(ROOT, 'en', 'english-for-tech.html'), cards(en[:COUNT_HOME], 'h3'))
+        inject(os.path.join(ROOT, 'en', 'english-for-footballers.html'), cards(en[:COUNT_HOME], 'h3'))
         msg += ' || EN: home %s | blog %d' % (', '.join(p['slug'] for p in en[:COUNT_HOME]), len(en))
     print(msg)
 
