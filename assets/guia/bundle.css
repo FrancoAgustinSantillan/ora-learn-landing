@@ -1,0 +1,177 @@
+@font-face{font-family:"Raleway";src:url("/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/fonts/Raleway-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Raleway";src:url("/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/fonts/Raleway-Italic-Variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto Serif";src:url("/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/fonts/RobotoSerif-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto Serif";src:url("/_ds/ora-design-system-51adb563-72f8-4b51-ade4-68212e205878/fonts/RobotoSerif-Italic-Variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+
+/* ORA — estilos de componentes. Los valores salen de tokens.css (var(--…)). */
+
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-body); font-weight: 300; -webkit-font-smoothing: antialiased; }
+.ora-root, .ora-root * { box-sizing: border-box; }
+.ora-pad { padding: var(--space-3); }
+
+/* Texto */
+.ora-em { font-family: var(--font-accent); font-style: italic; font-weight: 600; color: var(--ink); }
+.ora-quote { margin: 0; font-family: var(--font-accent); font-style: italic; font-weight: 600; font-size: 19px; line-height: 1.5; color: var(--ink); }
+.ora-eyebrow { font-family: var(--font-body); font-weight: 300; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted); }
+.ora-display { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.ora-lead { margin: 0; font-family: var(--font-body); font-weight: 300; font-size: 20px; line-height: 1.5; color: var(--ink-muted); max-width: 560px; }
+.ora-link { color: var(--link); text-decoration: none; border-bottom: 1px solid var(--line); transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
+.ora-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Foco */
+.ora-root :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Botones */
+.ora-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 22px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; border: 1px solid transparent; background: none; transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard); }
+.ora-btn:hover { transform: translateY(-1px); }
+.ora-btn:active { transform: none; }
+.ora-btn-lg { min-height: 52px; padding: 14px 30px; font-size: 16px; }
+.ora-btn-primary { background: var(--surface-inverse); color: var(--on-inverse); border-color: var(--surface-inverse); }
+.ora-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-inverse); }
+.ora-btn-outline { color: var(--ink); border-color: var(--ink); }
+.ora-btn-outline:hover { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.ora-btn-ghost { color: var(--ink); padding-left: 4px; padding-right: 4px; font-weight: 400; }
+.ora-btn-ghost .ora-arrow { display: inline-block; transition: transform var(--duration-base) var(--ease-out-soft); }
+.ora-btn-ghost:hover { transform: none; color: var(--accent); }
+.ora-btn-ghost:hover .ora-arrow { transform: translateX(6px); }
+.ora-btn[disabled], .ora-btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+/* Chips */
+.ora-chip { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 5px 12px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; background: var(--accent-soft); color: var(--ink); }
+.ora-chip-alert { background: var(--alert-soft); color: var(--alert); }
+.ora-chip-outline { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.ora-chip-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* Vidrio */
+.ora-glass { position: relative; background: var(--glass-fill); -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass)); box-shadow: var(--shadow-glass); border: 1px solid var(--glass-edge); border-radius: var(--radius-md); }
+.ora-glass-lg { border-radius: var(--radius-lg); }
+.ora-glass-panel { box-shadow: var(--shadow-panel); border-radius: 28px; padding: 32px; }
+.ora-glass-frame { padding: var(--space-1); }
+.ora-glass-frame > .ora-glass-inner { border-radius: calc(var(--radius-lg) - 8px); overflow: hidden; }
+.ora-glass.ora-glass-md.ora-glass-frame > .ora-glass-inner { border-radius: calc(var(--radius-md) - 8px); }
+
+/* Fondo de marca */
+.ora-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.ora-bg-paper { background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 38%, var(--surface) 100%); }
+.ora-bg-ocean { background: var(--ora-deep-ocean); }
+.ora-bloom { position: absolute; border-radius: 50%; filter: blur(var(--blur-bloom)); animation: ora-drift var(--duration-ambient) ease-in-out infinite; }
+.ora-bloom-mint { background: radial-gradient(circle, rgba(52,147,117,0.30) 0%, rgba(52,147,117,0) 70%); filter: none; }
+.ora-bloom-lime { background: radial-gradient(circle, rgba(226,255,213,0.9) 0%, rgba(226,255,213,0) 70%); }
+[data-theme="dark"] .ora-bg-paper .ora-bloom-lime { display: none; }
+.ora-bloom-light { background: radial-gradient(circle, rgba(125,218,161,0.45) 0%, rgba(125,218,161,0) 70%); animation-delay: -6s; animation-direction: reverse; }
+.ora-bg-glass { position: absolute; height: auto; animation: ora-float var(--duration-ambient) ease-in-out infinite; }
+.ora-bg-grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"); }
+.ora-bg-ocean .ora-bg-grain { mix-blend-mode: overlay; opacity: .35; }
+.ora-layer { position: relative; z-index: 1; }
+@keyframes ora-drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-10px, 14px); } }
+@keyframes ora-float { 0%, 100% { transform: translateY(0) rotate(var(--ora-rot, 0deg)); } 50% { transform: translateY(-14px) rotate(calc(var(--ora-rot, 0deg) + 2deg)); } }
+
+/* Contenedores */
+.ora-section { position: relative; overflow: hidden; padding: var(--space-7) var(--space-6); }
+.ora-container { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; }
+.ora-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+@media (max-width: 720px) { .ora-section { padding: var(--space-6) 20px; } }
+
+/* Hero */
+.ora-hero-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr); gap: var(--space-6); align-items: center; }
+.ora-hero-copy { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.ora-hero-title { font-size: clamp(36px, 5vw, 64px); line-height: 1.05; }
+.ora-hero-title-xl { font-size: clamp(48px, 7vw, 96px); line-height: 0.95; }
+.ora-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: var(--space-1); }
+.ora-hero-media { min-width: 0; }
+.ora-logo-inline { display: inline-block; vertical-align: -0.06em; height: 0.72em; width: auto; color: currentColor; margin: 0 0.18em 0 0.26em; }
+@media (max-width: 900px) { .ora-hero-row { grid-template-columns: 1fr; } }
+
+/* Título por palabras */
+.ora-words { display: inline; }
+.ora-word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.ora-word { display: inline-block; transform: translateY(0); transition: transform var(--duration-headline) var(--ease-out-strong); }
+.ora-words.is-armed .ora-word { transform: translateY(115%); }
+.ora-words.is-armed.is-in .ora-word { transform: translateY(0); }
+
+/* Reveal */
+.ora-reveal { transition: opacity var(--duration-enter) var(--ease-out-soft), transform var(--duration-enter) var(--ease-out-soft); }
+.ora-reveal.is-armed { opacity: 0; transform: translateY(28px); }
+.ora-reveal.is-armed.is-in { opacity: 1; transform: none; }
+
+/* Pilares */
+.ora-pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+@media (max-width: 900px) { .ora-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ora-pillars { grid-template-columns: 1fr; } }
+.ora-pillar { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); min-width: 0; transition: transform var(--duration-base) ease, box-shadow var(--duration-base) ease, opacity var(--duration-enter) var(--ease-out-soft); will-change: transform; }
+.ora-pillar.is-tilting { transition: transform 150ms ease-out, box-shadow var(--duration-base) ease; }
+.ora-pillar:hover { box-shadow: var(--shadow-lift); }
+.ora-pillar .ora-icon { color: var(--accent); transition: transform var(--duration-base) ease; }
+.ora-pillar:hover .ora-icon { transform: scale(1.12); }
+.ora-pillar h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.ora-pillar p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-muted); }
+.ora-pillar.is-armed { opacity: 0; transform: translateY(28px); }
+
+/* Artículos */
+.ora-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+@media (max-width: 900px) { .ora-grid-3 { grid-template-columns: 1fr; } }
+.ora-article { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; color: inherit; border: 1px solid var(--line); transition: transform 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard); }
+.ora-article:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.ora-article-media { height: 190px; background: var(--surface-alt); display: block; width: 100%; object-fit: cover; }
+.ora-article-media-empty { display: flex; align-items: center; justify-content: center; color: var(--ink-muted); font-size: 12.5px; }
+.ora-article-body { display: flex; flex-direction: column; gap: 14px; padding: 28px; }
+.ora-article h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.ora-article p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-muted); }
+.ora-meta { font-size: 12.5px; line-height: 1.4; color: var(--ink-muted); }
+
+/* Estadísticas */
+.ora-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ora-stat { padding: 40px 28px; border-right: 1px solid var(--line); }
+.ora-stat:last-child { border-right: 0; }
+.ora-stat-value { font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ora-stat-suffix { color: var(--accent); }
+.ora-stat-label { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ink-muted); max-width: 260px; }
+
+/* Pasos */
+.ora-steps-bar { height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 20px; }
+.ora-steps-fill { height: 100%; width: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(var(--ora-progress, 1)); transition: transform 120ms linear; }
+.ora-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-3); }
+.ora-step { padding: 32px 28px; display: flex; flex-direction: column; gap: 12px; transition: background var(--duration-base) ease, transform var(--duration-base) ease, opacity var(--duration-enter) var(--ease-out-soft); }
+.ora-step-num { font-family: var(--font-display); font-weight: 600; font-size: 52px; line-height: 1; letter-spacing: -0.03em; color: var(--line); transition: color var(--duration-base) ease; }
+.ora-step:hover .ora-step-num { color: var(--accent); }
+.ora-step h3 { margin: 12px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.3; color: var(--ink); }
+.ora-step p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+.ora-step.is-armed { opacity: 0; transform: translateY(40px); }
+
+/* CTA */
+.ora-cta { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: clamp(56px, 8vw, 104px) clamp(24px, 6vw, 96px); text-align: center; color: var(--ora-lime); }
+.ora-cta .ora-display { color: var(--ora-lime); font-size: clamp(36px, 5vw, 64px); line-height: 1.05; }
+.ora-cta .ora-lead { color: #b5d8b9; margin: 20px auto 0; }
+.ora-cta .ora-em { color: var(--ora-mint-light); }
+.ora-cta-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 540px; margin: 36px auto 0; }
+.ora-input { flex: 1 1 240px; min-height: 52px; padding: 0 22px; border-radius: var(--radius-pill); border: 1px solid var(--glass-edge); background: var(--glass-fill); color: inherit; font-family: var(--font-body); font-size: 16px; font-weight: 300; }
+.ora-input::placeholder { color: inherit; opacity: .55; }
+.ora-input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(125,218,161,0.32); }
+.ora-cta .ora-input { border-color: rgba(226,255,213,0.35); background: rgba(226,255,213,0.06); color: var(--ora-lime); }
+.ora-cta .ora-btn-primary { background: var(--ora-lime); border-color: var(--ora-lime); color: var(--ora-deep-ocean); }
+.ora-cta .ora-btn-primary:hover { background: var(--ora-mint-light); border-color: var(--ora-mint-light); }
+.ora-cta-done { margin: 36px 0 0; font-size: 16px; font-weight: 400; color: var(--ora-mint-light); }
+
+/* Footer */
+.ora-footer { background: var(--ora-deep-ocean); color: var(--ora-lime); padding: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.ora-footer-links { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+.ora-footer a, .ora-footer span { font-size: 14px; color: rgba(226,255,213,0.75); text-decoration: none; transition: color var(--duration-fast) var(--ease-standard); }
+.ora-footer a:hover { color: var(--ora-lime); }
+.ora-footer .ora-footer-copy { font-size: 13px; color: rgba(226,255,213,0.55); }
+@media (max-width: 720px) { .ora-footer { padding: 40px 20px; } }
+
+/* Aviso */
+.ora-notice { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: var(--radius-sm); background: var(--alert-soft); color: var(--ink); }
+.ora-notice-dot { flex-shrink: 0; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--alert); }
+.ora-notice strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--alert); margin-bottom: 4px; }
+.ora-notice p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.ora-notice-info { background: var(--accent-soft); }
+.ora-notice-info .ora-notice-dot { background: var(--accent); }
+.ora-notice-info strong { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ora-bloom, .ora-bg-glass { animation: none; }
+  .ora-reveal.is-armed, .ora-pillar.is-armed, .ora-step.is-armed { opacity: 1; transform: none; }
+  .ora-words.is-armed .ora-word { transform: none; }
+  .ora-root * { transition-duration: 1ms !important; }
+}
