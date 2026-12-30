@@ -38,6 +38,10 @@
       "destination": "/guia-ingles-futbolistas.html"
     },
     {
+      "source": "/suscripcion",
+      "destination": "/suscripcion.html"
+    },
+    {
       "source": "/quienes-somos",
       "destination": "/quienes-somos.html"
     },

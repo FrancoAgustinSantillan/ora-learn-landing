@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya estás en la lista | ORA</title>
+<!-- Confirmación para quien toca "Sí, quiero recibirlo" en el mail de la guía (Brevo).
+     Se abre con ?contenido=si&idioma=es|en. Solo muestra el aviso: esta página no guarda datos. El alta la tiene que registrar Brevo a partir del clic. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9FAEF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="/assets/guia/tokens.css">
+<link rel="stylesheet" href="/assets/guia/bundle.css">
+<link rel="stylesheet" href="/nav-mobile.css">
+<script src="/nav-mobile.js" defer></script>
+<style>
+:root{--ora-mint-green:#349375;--ora-lime-green:#e2ffd5;--text-muted:#4b7679}
+body{margin:0;background:var(--ora-paper);overflow-x:hidden}
+a{color:#003e47;text-decoration:none}a:hover{color:#349375}
+.ora-word-mask{padding-right:.14em;margin-right:-.14em}
+
+/* ── NAVBAR: el mismo del resto del sitio ── */
+.ora-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px 32px}
+.ora-nav-pill{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:48px;width:100%;max-width:1160px;padding:14px 28px;background:rgba(249,250,239,0.84);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.2);border-radius:999px;box-shadow:inset 0 1px 1px rgba(255,255,255,0.6),inset 0 -1px 1px rgba(0,62,71,0.05),0 8px 20px rgba(0,62,71,0.1)}
+.ora-nav-links,.ora-nav-actions{display:flex;align-items:center}
+.ora-nav-links{gap:6px}
+.ora-nav-actions{gap:12px;flex-shrink:0}
+header .nav-link{font-family:var(--font-body);font-size:14.5px;color:var(--ora-deep-ocean);letter-spacing:0.01em;white-space:nowrap;padding:9px 16px;border-radius:999px;transition:background 180ms ease}
+header .nav-link:hover{background:rgba(52,147,117,0.14);color:var(--ora-deep-ocean)}
+header .nav-cta{position:relative;font-family:var(--font-body);font-size:14.5px;font-weight:600;padding:10px 22px;border:1px solid var(--ora-deep-ocean);border-radius:999px;color:var(--ora-deep-ocean);white-space:nowrap;transition:background 180ms ease,color 180ms ease,border-color 180ms ease}
+header .nav-cta::before{content:'';position:absolute;inset:-14px;border-radius:999px;background:rgba(52,147,117,0.55);filter:blur(16px);opacity:0;z-index:-1;transition:opacity 220ms ease}
+header .nav-cta:hover{background:var(--ora-mint-green);border-color:var(--ora-mint-green);color:var(--ora-paper)}
+header .nav-cta:hover::before{opacity:1}
+@media (max-width:768px){
+  .ora-nav{padding:14px 20px !important}
+  .ora-nav-pill{padding:10px 16px !important;gap:16px !important}
+  header .nav-link{display:none}
+  header .nav-cta{padding:8px 14px !important;font-size:12.5px !important}
+  header .header-logo{width:64px !important;height:25px !important}
+  header .header-logo svg{width:100%;height:auto;display:block}
+}
+
+
+/* ── PÁGINA ── */
+.pagina{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--surface);color:var(--ink);font-family:var(--font-body);font-weight:300}
+.confirmacion{flex:1;display:flex;align-items:center;box-sizing:border-box;margin-top:-112px;padding-top:192px;padding-bottom:120px}
+.confirmacion .ora-container{width:100%;text-align:center}
+.confirmacion h1{margin:0;font-size:clamp(40px,6.4vw,84px);line-height:1.05;text-wrap:balance}
+.confirmacion .ora-lead{max-width:560px;margin:26px auto 40px;text-wrap:pretty}
+@media (max-width:768px){.confirmacion{padding-top:158px;padding-bottom:88px}}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--ora-deep-ocean);padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.site-footer a.f-link,.site-footer .f-muted,.site-footer .f-copy{font-family:'Inter',sans-serif;font-size:14px;text-decoration:none}
+.site-footer a.f-link{color:rgba(226,255,213,0.75)}
+.site-footer a.f-link:hover{color:#E2FFD5}
+.site-footer .f-muted{color:rgba(226,255,213,0.55)}
+.site-footer .f-copy{font-size:13px;color:rgba(226,255,213,0.4)}
+.site-footer a:focus-visible{outline:2px solid var(--ora-mint-green);outline-offset:4px;border-radius:6px}
+.site-footer svg{display:block}
+@media (max-width:768px){
+  .site-footer{padding:36px 24px;flex-direction:column;align-items:flex-start;gap:28px}
+  .site-footer > div{flex-direction:column;align-items:flex-start !important;gap:4px !important}
+  .site-footer a{display:inline-block;padding:10px 0}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ora-logo" viewBox="0 0 3081 1187"><path d="M 1713.21 0 C 1713.485 0 1713.709 0.223 1713.709 0.495 C 1713.709 0.757 1713.928 0.972 1714.19 0.987 C 2152.968 26.228 2190.444 530.522 1902.259 704.197 C 1872.751 721.979 1861.536 761.925 1882.975 788.804 L 2021.425 962.377 C 2029.157 972.07 2044.401 970.496 2049.966 959.431 L 2486.86 90.743 C 2505.664 53.356 2559.328 53.356 2578.132 90.743 L 3075.547 1079.771 C 3092.51 1113.499 3067.842 1153.182 3029.911 1153.182 L 1207.57 1153.182 C 1179.391 1153.182 1156.546 1130.471 1156.546 1102.456 L 1156.546 894.53 C 1156.546 875.687 1126.072 869.272 1116.727 885.666 C 1014.18 1065.587 819.846 1187 596.982 1187 C 267.278 1187 0 921.281 0 593.5 C 0 265.719 267.278 0 596.982 0 C 819.845 0 1014.179 121.414 1116.727 301.334 C 1126.072 317.726 1156.545 311.312 1156.546 292.47 L 1156.546 50.726 C 1156.547 22.711 1179.391 0 1207.57 0 L 1713.21 0 Z" fill="currentColor"/></symbol></svg>
+<div class="ora-root pagina" id="pagina">
+<header class="ora-nav">
+    <div class="ora-nav-pill">
+      <a href="/" aria-label="ORA | inicio" class="header-logo" style="display:block;width:84px;height:32px;color:var(--ora-deep-ocean);flex-shrink:0">
+        <svg viewBox="0 0 3081 1187" width="84" height="32" aria-hidden="true"><use href="#ora-logo"/></svg>
+      </a>
+      <nav aria-label="Principal" class="ora-nav-links">
+        <a href="/#que-es-ora" class="nav-link">Qué es ORA</a>
+        <div class="nav-dd">
+          <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-dd-menu">Industrias<svg class="nav-dd-chev" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-dd-menu" id="nav-dd-menu">
+            <a href="/ingles-para-futbolistas">Inglés para futbolistas</a>
+            <a href="/english-for-tech">Inglés para tecnología</a>
+          </div>
+        </div>
+        <a href="/blog" class="nav-link">Blog</a>
+        <a href="/quienes-somos" class="nav-link">Nosotros</a>
+      </nav>
+      <div class="ora-nav-actions">
+        <a href="https://app.ora-learn.com/login" class="nav-link">Log in</a>
+        <a href="/#contacto" class="nav-cta">Contáctanos</a>
+      </div>
+    </div>
+  </header>
+
+<main class="ora-section confirmacion">
+<div class="ora-bg ora-bg-paper" aria-hidden="true"><div class="ora-bloom ora-bloom-mint" style="top:-220px;right:-160px;width:640px;height:640px"></div><div class="ora-bloom ora-bloom-lime" style="bottom:-200px;left:-160px;width:520px;height:520px;opacity:.7"></div><div class="ora-bloom ora-bloom-light" style="top:40%;left:45%;width:420px;height:420px;opacity:.35"></div><div class="ora-bg-grain"></div></div>
+<div class="ora-container">
+<h1 class="ora-display"><span class="ora-words"><span class="ora-word-mask"><span class="ora-word" style="transition-delay:0ms">Ya</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:70ms">estás</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:140ms">en</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:210ms">la</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:280ms">lista</span></span></span></h1>
+<p class="ora-lead">Te vamos a mandar por mail contenido exclusivo de ORA para futbolistas. Te podés dar de baja cuando quieras.</p>
+<a class="ora-btn ora-btn-primary ora-btn-lg" href="/">Conocer ORA</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <a href="/" aria-label="ORA | volver al inicio" style="width:64px;height:25px;color:var(--ora-lime-green);display:block">
+    <svg viewBox="0 0 3081 1187" width="64" height="25"><use href="#ora-logo"/></svg>
+  </a>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+    <a href="mailto:info@ora-learn.com" class="f-link">info@ora-learn.com</a>
+    <span class="f-muted">Córdoba, Argentina</span>
+    <a href="/politica-privacidad" class="f-link">Política de privacidad</a>
+    <a href="https://www.linkedin.com/company/135297198" target="_blank" rel="noopener noreferrer" class="f-link">LinkedIn</a>
+    <a href="https://www.instagram.com/ora.learn/" target="_blank" rel="noopener noreferrer" class="f-link">Instagram</a>
+    <a href="https://medium.com/@info_32615" target="_blank" rel="noopener noreferrer" class="f-link">Medium</a>
+  </div>
+  <span class="f-copy">© 2026 ORA</span>
+</footer>
+</div>
+
+<template id="version-en">
+<header class="ora-nav">
+  <div class="ora-nav-pill">
+    <a href="/en/" aria-label="ORA | home" class="header-logo" style="display:block;width:84px;height:32px;color:var(--ora-deep-ocean);flex-shrink:0">
+      <svg viewBox="0 0 3081 1187" width="84" height="32" aria-hidden="true"><use href="#ora-logo"/></svg>
+    </a>
+    <nav aria-label="Main" class="ora-nav-links">
+      <a href="/en/#que-es-ora" class="nav-link">What is ORA</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-link nav-dd-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-dd-menu">Industries<svg class="nav-dd-chev" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" id="nav-dd-menu">
+          <a href="/en/english-for-footballers">English for footballers</a>
+          <a href="/en/english-for-tech">English for tech</a>
+        </div>
+      </div>
+      <a href="/en/blog" class="nav-link">Blog</a>
+      <a href="/en/about-us" class="nav-link">About us</a>
+    </nav>
+    <div class="ora-nav-actions">
+      <a href="https://app.ora-learn.com/login" class="nav-link">Log in</a>
+      <a href="/en/#contacto" class="nav-cta">Contact us</a>
+    </div>
+  </div>
+</header>
+
+<main class="ora-section confirmacion">
+<div class="ora-bg ora-bg-paper" aria-hidden="true"><div class="ora-bloom ora-bloom-mint" style="top:-220px;right:-160px;width:640px;height:640px"></div><div class="ora-bloom ora-bloom-lime" style="bottom:-200px;left:-160px;width:520px;height:520px;opacity:.7"></div><div class="ora-bloom ora-bloom-light" style="top:40%;left:45%;width:420px;height:420px;opacity:.35"></div><div class="ora-bg-grain"></div></div>
+<div class="ora-container">
+<h1 class="ora-display"><span class="ora-words"><span class="ora-word-mask"><span class="ora-word" style="transition-delay:0ms">You</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:70ms">are</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:140ms">on</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:210ms">the</span></span> <span class="ora-word-mask"><span class="ora-word" style="transition-delay:280ms">list</span></span></span></h1>
+<p class="ora-lead">We will email you exclusive ORA content for footballers. You can unsubscribe at any time.</p>
+<a class="ora-btn ora-btn-primary ora-btn-lg" href="/en/">Discover ORA</a>
+</div>
+</main>
+
+<footer class="site-footer">
+  <a href="/en/" aria-label="ORA | back to home" style="width:64px;height:25px;color:var(--ora-lime-green);display:block">
+    <svg viewBox="0 0 3081 1187" width="64" height="25"><use href="#ora-logo"/></svg>
+  </a>
+  <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center">
+    <a href="mailto:info@ora-learn.com" class="f-link">info@ora-learn.com</a>
+    <span class="f-muted">Córdoba, Argentina</span>
+    <a href="/en/privacy-policy" class="f-link">Privacy policy</a>
+    <a href="https://www.linkedin.com/company/135297198" target="_blank" rel="noopener noreferrer" class="f-link">LinkedIn</a>
+    <a href="https://www.instagram.com/ora.learn/" target="_blank" rel="noopener noreferrer" class="f-link">Instagram</a>
+    <a href="https://medium.com/@info_32615" target="_blank" rel="noopener noreferrer" class="f-link">Medium</a>
+  </div>
+  <span class="f-copy">© 2026 ORA</span>
+</footer>
+</template>
+
+<script>
+(function () {
+  var pagina = document.getElementById('pagina');
+  // Con ?idioma=en se muestra la versión en inglés. Va antes de nav-mobile.js, que lee el idioma de <html>.
+  if ((new URLSearchParams(location.search).get('idioma') || '').toLowerCase() === 'en') {
+    document.documentElement.lang = 'en';
+    document.title = 'You are on the list | ORA';
+    pagina.replaceChildren(document.getElementById('version-en').content.cloneNode(true));
+  }
+  // Las palabras del título suben al entrar, salvo que la persona haya pedido menos movimiento.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var titulo = pagina.querySelector('.ora-words');
+  titulo.classList.add('is-armed');
+  requestAnimationFrame(function () { requestAnimationFrame(function () { titulo.classList.add('is-in'); }); });
+})();
+</script>
+</body>
+</html>
