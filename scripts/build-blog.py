@@ -4,6 +4,7 @@
 Español: lee blog/*.html y rellena index.html, english-for-tech.html e ingles-para-futbolistas.html (3 más recientes) y blog.html (todas).
          guia-ingles-futbolistas.html lleva solo las 3 notas más recientes de la categoría Fútbol, con el marcado de ArticleCard.
 Inglés:  lee en/blog/*.html y rellena en/index.html, en/english-for-tech.html y en/english-for-footballers.html (3 más recientes) y en/blog.html (todas).
+         en/english-phrases-for-footballers.html lleva solo las 3 notas más recientes de la categoría Football, con el marcado de ArticleCard.
 
 Toma los metadatos de cada artículo (og:title, description, og:image, article:section,
 article:published_time y el "<time> · N min" del hero) y reemplaza lo que hay entre
@@ -54,8 +55,12 @@ CARD = '''      <a href="{prefix}/{slug}" class="blog-card">
 
 # Landing de la guía: tarjeta con el marcado de ArticleCard (sistema de diseño), solo notas de Fútbol
 GUIA_PAGE = 'guia-ingles-futbolistas.html'
+GUIA_PAGE_EN = os.path.join('en', 'english-phrases-for-footballers.html')
 GUIA_SECTION = 'Fútbol'
-GUIA_IMAGE = {'caso-de-exito-zte-fc': '/assets/blog/zte-fc-escudo-cancha.webp'}  # foto distinta a la de la nota
+GUIA_SECTION_EN = 'Football'
+# foto distinta a la de la nota (la del escudo)
+GUIA_IMAGE = {'caso-de-exito-zte-fc': '/assets/blog/zte-fc-escudo-cancha.webp',
+              'zte-fc-case-study': '/assets/blog/zte-fc-escudo-cancha.webp'}
 GUIA_CARD = '''      <a href="{prefix}/{slug}" class="ora-glass ora-article ora-root">
         <img class="ora-article-media" src="{image}" alt="" width="600" height="190" loading="lazy" decoding="async">
         <div class="ora-article-body">
@@ -68,8 +73,8 @@ GUIA_CARD = '''      <a href="{prefix}/{slug}" class="ora-glass ora-article ora-
 '''
 
 
-def guia_cards(posts):
-    football = [p for p in posts if p['section'] == GUIA_SECTION][:COUNT_HOME]
+def guia_cards(posts, section=GUIA_SECTION):
+    football = [p for p in posts if p['section'] == section][:COUNT_HOME]
     return '\n'.join(GUIA_CARD.format(**dict(p, image=GUIA_IMAGE.get(p['slug'], p['image']))) for p in football)
 
 
@@ -109,6 +114,7 @@ def main():
         inject(os.path.join(ROOT, 'en', 'blog.html'), cards(en, 'h2'))
         inject(os.path.join(ROOT, 'en', 'english-for-tech.html'), cards(en[:COUNT_HOME], 'h3'))
         inject(os.path.join(ROOT, 'en', 'english-for-footballers.html'), cards(en[:COUNT_HOME], 'h3'))
+        inject(os.path.join(ROOT, GUIA_PAGE_EN), guia_cards(en, GUIA_SECTION_EN))
         msg += ' || EN: home %s | blog %d' % (', '.join(p['slug'] for p in en[:COUNT_HOME]), len(en))
     print(msg)
 

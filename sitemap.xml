@@ -52,6 +52,18 @@
   </url>
   <url>
     <loc>https://ora-learn.com/guia-ingles-futbolistas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/guia-ingles-futbolistas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/english-phrases-for-footballers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/guia-ingles-futbolistas"/>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ora-learn.com/en/english-phrases-for-footballers</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/guia-ingles-futbolistas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/english-phrases-for-footballers"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ora-learn.com/guia-ingles-futbolistas"/>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
