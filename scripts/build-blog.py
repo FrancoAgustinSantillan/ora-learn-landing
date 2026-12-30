@@ -2,6 +2,7 @@
 """Regenera las tarjetas de blog (español e inglés).
 
 Español: lee blog/*.html y rellena index.html, english-for-tech.html e ingles-para-futbolistas.html (3 más recientes) y blog.html (todas).
+         guia-ingles-futbolistas.html lleva solo las 3 notas más recientes de la categoría Fútbol, con el marcado de ArticleCard.
 Inglés:  lee en/blog/*.html y rellena en/index.html, en/english-for-tech.html y en/english-for-footballers.html (3 más recientes) y en/blog.html (todas).
 
 Toma los metadatos de cada artículo (og:title, description, og:image, article:section,
@@ -51,6 +52,27 @@ CARD = '''      <a href="{prefix}/{slug}" class="blog-card">
 '''
 
 
+# Landing de la guía: tarjeta con el marcado de ArticleCard (sistema de diseño), solo notas de Fútbol
+GUIA_PAGE = 'guia-ingles-futbolistas.html'
+GUIA_SECTION = 'Fútbol'
+GUIA_IMAGE = {'caso-de-exito-zte-fc': '/assets/blog/zte-fc-escudo-cancha.webp'}  # foto distinta a la de la nota
+GUIA_CARD = '''      <a href="{prefix}/{slug}" class="ora-glass ora-article ora-root">
+        <img class="ora-article-media" src="{image}" alt="" width="600" height="190" loading="lazy" decoding="async">
+        <div class="ora-article-body">
+          <span class="ora-chip">{section}</span>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+          <span class="ora-meta">{when}</span>
+        </div>
+      </a>
+'''
+
+
+def guia_cards(posts):
+    football = [p for p in posts if p['section'] == GUIA_SECTION][:COUNT_HOME]
+    return '\n'.join(GUIA_CARD.format(**dict(p, image=GUIA_IMAGE.get(p['slug'], p['image']))) for p in football)
+
+
 def inject(path, cards):
     html = io.open(path, encoding='utf-8', newline='').read()
     if START not in html or END not in html:
@@ -79,6 +101,7 @@ def main():
     inject(os.path.join(ROOT, 'blog.html'), cards(es, 'h2'))
     inject(os.path.join(ROOT, 'english-for-tech.html'), cards(es[:COUNT_HOME], 'h3'))
     inject(os.path.join(ROOT, 'ingles-para-futbolistas.html'), cards(es[:COUNT_HOME], 'h3'))
+    inject(os.path.join(ROOT, GUIA_PAGE), guia_cards(es))
     msg = 'ES: home %s | blog %d' % (', '.join(p['slug'] for p in es[:COUNT_HOME]), len(es))
     if os.path.isdir(os.path.join(ROOT, 'en', 'blog')):
         en = load(os.path.join('en', 'blog'), '/en/blog')

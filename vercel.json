@@ -34,6 +34,10 @@
       "destination": "/ingles-para-futbolistas.html"
     },
     {
+      "source": "/guia-ingles-futbolistas",
+      "destination": "/guia-ingles-futbolistas.html"
+    },
+    {
       "source": "/quienes-somos",
       "destination": "/quienes-somos.html"
     },

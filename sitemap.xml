@@ -51,6 +51,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ora-learn.com/guia-ingles-futbolistas</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://ora-learn.com/staffing</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://ora-learn.com/staffing"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ora-learn.com/en/staffing"/>
